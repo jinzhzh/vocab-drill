@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单词打卡 - Vocab Drill</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header class="header">
+      <h1 class="logo">📖 单词打卡</h1>
+      <div class="streak-badge" id="streakBadge">
+        <span class="streak-fire">🔥</span>
+        <span id="streakCount">0</span> 天连续
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 设置面板 -->
+      <section id="setupPanel" class="panel active">
+        <h2>⚙️ 每日设置</h2>
+        <div class="form-group">
+          <label for="dailyCount">每日单词数</label>
+          <input type="number" id="dailyCount" min="1" max="100" value="10">
+        </div>
+        <div class="form-group">
+          <label>词库导入</label>
+          <div class="import-area">
+            <textarea id="wordInput" placeholder="每行一个单词，格式：单词,中文释义&#10;例如：&#10;abandon,放弃&#10;ability,能力&#10;able,能够的"></textarea>
+            <div class="import-actions">
+              <button id="btnImport" class="btn btn-primary">导入词库</button>
+              <button id="btnSample" class="btn btn-secondary">加载示例词库</button>
+              <button id="btnExport" class="btn btn-secondary">导出词库</button>
+            </div>
+          </div>
+        </div>
+        <div class="word-count-info">
+          当前词库：<strong id="totalWords">0</strong> 个单词
+        </div>
+        <button id="btnStart" class="btn btn-large btn-success" disabled>开始今日打卡</button>
+      </section>
+
+      <!-- 打卡面板 -->
+      <section id="drillPanel" class="panel">
+        <div class="drill-progress">
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <div class="card-container">
+          <div id="wordCard" class="word-card">
+            <div class="word-main" id="wordMain">--</div>
+            <div class="word-meaning hidden" id="wordMeaning">--</div>
+            <button id="btnShowAnswer" class="btn btn-outline">显示答案</button>
+          </div>
+        </div>
+        <div class="drill-actions hidden" id="drillActions">
+          <button id="btnKnow" class="btn btn-large btn-success">✓ 认识</button>
+          <button id="btnDontKnow" class="btn btn-large btn-danger">✗ 不认识</button>
+        </div>
+      </section>
+
+      <!-- 完成面板 -->
+      <section id="completePanel" class="panel">
+        <div class="complete-content">
+          <div class="complete-icon">🎉</div>
+          <h2>今日打卡完成！</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number" id="statTotal">0</div>
+              <div class="stat-label">总学习</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number stat-good" id="statKnown">0</div>
+              <div class="stat-label">认识</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number stat-bad" id="statUnknown">0</div>
+              <div class="stat-label">不认识</div>
+            </div>
+          </div>
+          <div class="complete-actions">
+            <button id="btnReviewMistakes" class="btn btn-primary">查看错词本</button>
+            <button id="btnContinue" class="btn btn-secondary">继续学习</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 错词本面板 -->
+      <section id="mistakePanel" class="panel">
+        <h2>📕 错词本</h2>
+        <div class="mistake-controls">
+          <button id="btnMistakeDrill" class="btn btn-primary">复习错词</button>
+          <button id="btnClearMistakes" class="btn btn-danger">清空错词本</button>
+        </div>
+        <div id="mistakeList" class="mistake-list">
+          <p class="empty-msg">暂无错词，继续保持！</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-panel="setupPanel">
+        <span class="nav-icon">⚙️</span>
+        <span>设置</span>
+      </button>
+      <button class="nav-item" data-panel="drillPanel">
+        <span class="nav-icon">📝</span>
+        <span>打卡</span>
+      </button>
+      <button class="nav-item" data-panel="mistakePanel">
+        <span class="nav-icon">📕</span>
+        <span>错词本</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
